@@ -1,0 +1,20 @@
+<!-- file: views/authors/index.ejs -->
+<h2>Search author</h2>
+
+<form action="/authors" method="GET" ">
+    <label for="search">Search by name:</label>
+    <input type="text" id="search" name="search" value =  <%- search %> >
+    <button type="submit">Search</button>
+</form>
+<h2>Authors</h2>
+<ul>
+    <% authors.forEach(author => { %>
+        <li>
+            <a href="/authors/<%= author._id %>"><%= author.name %></a>
+            <form action="/authors/<%= author._id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+            <a href="/authors/<%= author._id %>/edit">Edit</a>
+        </li>
+    <% }) %>
+</ul>
